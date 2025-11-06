@@ -3,11 +3,14 @@ import org.junit.After;
 import org.junit.Before;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.support.PageFactory;
 import pages.AddNewVersionPage;
 import pages.KokpitPage;
 import pages.LoginPage;
 import pages.VersionsPage;
+
+import java.util.concurrent.TimeUnit;
 
 public class TestBase {
     WebDriver driver;
@@ -18,15 +21,20 @@ public class TestBase {
 
     @Before
     public void setUp(){
-        WebDriverManager.firefoxdriver().setup(); // TO WSZYSTKO!
+        WebDriverManager.firefoxdriver().setup();
 
-        driver = new FirefoxDriver();
+        FirefoxOptions options = new FirefoxOptions();
+        options.addArguments("--headless");
+
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+
+        driver = new FirefoxDriver(options);
+
         driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
 
         loginPage = PageFactory.initElements(driver, LoginPage.class);
-        kokpitPage = PageFactory.initElements(driver, KokpitPage.class);
-        versionsPage = PageFactory.initElements(driver, VersionsPage.class);
-        addNewVersionPage = PageFactory.initElements(driver, AddNewVersionPage.class);
 
         loginPage.open();
     }
